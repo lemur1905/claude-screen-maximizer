@@ -1,0 +1,98 @@
+/* Claude Screen Maximizer - Styles */
+
+/* Hidden class - applies to any element we want to hide */
+.claude-ext-hidden {
+  display: none !important;
+}
+
+/* ===== Layout adjustments when sidebar/top bar is hidden ===== */
+
+/* When sidebar is hidden, expand content to full width */
+body.claude-ext-topbar-hidden main {
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+  max-width: 100% !important;
+}
+
+/* Hide the nav bar */
+body.claude-ext-topbar-hidden nav {
+  display: none !important;
+}
+
+/* Adjust main content container when in maximized mode */
+body.claude-ext-topbar-hidden [class*="w-full"][class*="relative"][class*="min-w-0"] {
+  margin-left: 0 !important;
+}
+
+/* ===== Smooth transitions for better UX ===== */
+
+nav,
+header,
+fieldset,
+[class*="z-header"],
+[class*="sticky"][class*="bottom-0"] {
+  transition: opacity 0.15s ease-out, transform 0.15s ease-out;
+}
+
+/* Hide conversation header when in maximized mode */
+body.claude-ext-topbar-hidden header {
+  display: none !important;
+}
+
+/* ===== Full-width mode when sidebar hidden ===== */
+
+body.claude-ext-topbar-hidden .mx-auto {
+  max-width: 95% !important;
+}
+
+/* Expand the chat content area */
+body.claude-ext-topbar-hidden [class*="max-w-"] {
+  max-width: 95% !important;
+}
+
+/* ===== claude.ai/code specific ===== */
+
+/* Hide the gradient fades at the top and bottom of the conversation
+   in max-screen mode. They're aesthetic and distract from reading. */
+body.claude-ext-topbar-hidden .epitaxy-top-scrim,
+body.claude-ext-topbar-hidden .epitaxy-bottom-scrim,
+body.claude-ext-input-hidden .epitaxy-top-scrim,
+body.claude-ext-input-hidden .epitaxy-bottom-scrim {
+  display: none !important;
+}
+
+/* No edge mask: any clip > 0 produces a visible band, and the partial-letter
+   clipping at the scroll container's overflow boundary is inherent to fixed-
+   height scrollable areas — there's no CSS-only way to remove it without
+   either a visible mask or scroll-snap line alignment. We accept the partial
+   letters and let the user adjust if they prefer otherwise. */
+
+/* When the top bar is hidden on /code, also drop the chat-content max-width
+   so messages fill the viewport. By default .epitaxy-chat-size carries a
+   ~1353px cap, which leaves wasted space on wide viewports — especially
+   when the user toggled from a sidebar-open state, since the cap doesn't
+   change after we display:none the sidebar. */
+body.claude-ext-topbar-hidden .epitaxy-chat-size {
+  max-width: none !important;
+}
+
+/* The .dframe-sidebar is positioned absolutely; the layout reserves space
+   for it via padding-left: 288px on .dframe-content-inner (sidebar 280px
+   + 8px margin). When we display:none the sidebar, the padding stays —
+   wasting ~288px on the left of the conversation. Drop it in max mode. */
+body.claude-ext-topbar-hidden .dframe-content-inner {
+  padding-left: 0 !important;
+}
+
+/* The message scroll container reserves 48px at the top via mt-12, matching
+   the .dframe-header height (h-12). Once we hide the header that margin is
+   just a blank band sitting above the conversation's first line — and because
+   the scroller has a hard top edge (overflow-y:auto), that first line is
+   clipped mid-letter regardless (the same inherent scroll-boundary clipping
+   noted for the /code scrim above; a fade mask only trades it for a visible
+   band). Zeroing the margin reclaims the 48px so the clip sits naturally at
+   the viewport top instead of floating below an empty gap. Scoped to the
+   dframe content so side panels with their own scrollers are untouched. */
+body.claude-ext-topbar-hidden .dframe-content .overflow-y-auto.mt-12 {
+  margin-top: 0 !important;
+}
